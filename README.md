@@ -13,7 +13,7 @@ To confirm that The Best can securely request and receive GitHub permissions usi
 
 2. Clone this repo:
 Open your terminal and run:
-git clone <repo-URL>
+git clone <https://github.com/sothearasaroeun/TheBest_OAuth-UserConsentTest.git>
 cd oauth_test
 npm install
 

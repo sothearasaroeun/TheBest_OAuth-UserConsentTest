@@ -30,18 +30,26 @@ Then fill in:
 npm run dev
 
 5. Begin the Test
-Open your browser and go to: http://localhost:3000
-You will be redirected to the GitHub login and consent page.
-Approve the app’s request for access.
+•	Open your browser and go to: http://localhost:3000
+•	Click the “Sign in with GitHub” button.
+•	GitHub will show a page asking for permission to access your repositories and profile data.
+•	Click Authorize to allow TheBest to connect to your GitHub account. This step grants user consent.
 
-
-6. Observe the Result
-•	After authorization, you’ll be redirected back to the app.
+6. Receive and Process the Authorization Code
+•	After authorization, you’ll be redirected back to the app with a temporary authorization code.
 •	You should see a message confirming “Authentication successful.”
-•	Click “View Profile” your GitHub username and profile info should appear.
+•	The app automatically exchanges this code for an access token (you don’t need to do anything here).
+•	If successful, you’ll see a message like “Authentication successful” on the app’s page.
 
-Expected Outcome:
-If you see your GitHub username displayed, the test is successful, your app can request and receive GitHub permissions correctly.
+7. Test GitHub API Access
+•	In the app, click “View Profile” to see your GitHub username and profile details, confirming the access token works.
+
+To test further actions (like creating a repository):
+•	Use the app’s interface or send a request to an endpoint like /create-repo (if available in the test app).
+•	For example, creating a repository shows the app can perform authorized actions on your GitHub account.
+•	If you see your profile or can create a repository, the OAuth setup is working correctly.
+
+8. Fix Common Problems
 If an error appears, check:
 •	Your GITHUB_CALLBACK_URL matches exactly with your OAuth app setting.
 •	Your .env contains the correct client ID and secret.
